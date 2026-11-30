@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/simulator-device",
-    "version": "0.22.1",
+    "version": "0.22.2",
     "type": "module",
     "description": "Reusable full phone/device simulator UI composition on top of @signalsafe/simulator-react.",
     "license": "MIT",
@@ -175,14 +175,14 @@
         "check:duplication": "jscpd src --min-lines 8 --min-tokens 70 --threshold 0 --reporters console --silent"
     },
     "dependencies": {
-        "@signalsafe/simulator-core": "0.7.3",
-        "@signalsafe/simulator-react": "0.22.0",
-        "@signalsafe/simulator-theme-bootstrap": "0.13.5",
+        "@signalsafe/simulator-core": "0.7.4",
+        "@signalsafe/simulator-react": "0.22.2",
+        "@signalsafe/simulator-theme-bootstrap": "0.13.6",
         "lucide-react": "^1.31.0"
     },
     "peerDependencies": {
-        "react": "^18.0.0",
-        "react-dom": "^18.0.0"
+        "react": "^18.0.0 || ^19.3.1",
+        "react-dom": "^18.0.0 || ^19.3.1"
     },
     "devDependencies": {
         "@testing-library/dom": "^10.4.2",
@@ -202,9 +202,6 @@
         "vitest": "^5.0.1"
     },
     "resolutions": {
-        "@signalsafe/tree-spec": "0.4.5",
-        "@signalsafe/simulator-core": "0.7.3",
-        "@signalsafe/simulator-react": "0.22.0",
-        "@signalsafe/simulator-theme-bootstrap": "0.13.5"
+        "@signalsafe/tree-spec": "0.4.5"
     }
 }

@@ -16,6 +16,10 @@ status statements apply to that earlier snapshot.
 
 ### Current state
 
+## Unpublished 0.22.2 peer candidate — 2026-11-29
+
+The current source preserves the DeliveryPlus installed published runtime baseline and qualifies React 18.3.1 and 19.3.1. New lower dependencies use the already-consumed core 0.7.4, simulator theme 0.13.6 and editor theme 0.3.9 where applicable. Local sealed archives, not registry repins, identify this review cohort. Older dated release receipts below retain their original versions and publication context. No push, publication or deployment is implied.
+
 ## Published registry release — 0.22.0 (2026-11-15)
 
 The immutable `v0.22.0` [tag workflow](https://github.com/SignalSafeSoftware/simulator-device/actions/runs/43801368251) passed all required verification and provenance publication. The actual npm archive has 149 files, all byte-identical to the reviewed candidate. SHA-256: `f7f0e197e265d484ec93da90d574150bd6d72eb56eacdc3d441da9c593b0f7de`; release commit `3b58decad1e609a83c85d507715383f3111c5cf1`.

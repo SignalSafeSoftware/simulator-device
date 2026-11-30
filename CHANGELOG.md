@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.2 — unpublished peer candidate (2026-11-29)
+
+Qualify React 18.3.1 and 19.3.1 with normal strict dependency resolution, owner types/builds and complete unchanged coverage gates. Shared runtime screens and theme output remain unchanged. Composition consumes the qualified simulator-react 0.22.2 candidate.
+
+
 ## 0.22.1 — 2026-11-23
 
 - Publish npm releases through GitHub Actions OIDC trusted publishing.
