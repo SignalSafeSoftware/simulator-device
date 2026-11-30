@@ -7,11 +7,15 @@
 [![npm downloads per month](https://img.shields.io/npm/dm/@signalsafe/simulator-device?label=downloads%2Fmonth)](https://www.npmjs.com/package/@signalsafe/simulator-device)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/SignalSafeSoftware/simulator-device/blob/main/LICENSE)
 
+Unpublished 0.22.2 peer candidate: Qualify React 18.3.1 and 19.3.1 with normal strict dependency resolution, owner types/builds and complete unchanged coverage gates. Shared runtime screens and theme output remain unchanged. Composition consumes the qualified simulator-react 0.22.2 candidate. Local review uses explicit sealed upstream archives; no publication, host repin or deployment is implied. Release-order lock generation follows upstream publication.
+
 [Repository](https://github.com/SignalSafeSoftware/simulator-device) · [Live shared device example](https://signalsafesoftware.github.io/simulator-device/) · [Package links and examples](docs/links.md)
 
 Source, registry releases and unpublished review artifacts are tracked separately. See [current summary](docs/current-state-summary.md), [changelog](CHANGELOG.md) and [coordinated release preparation](docs/release-2026-11-10.md). Publication status and installed host versions are tracked separately.
 
 Historical release source checkpoint: **0.22.0**. See the [November 15 scope and verification](docs/current-state-summary.md) and [changelog](CHANGELOG.md). Publication and installed host versions are verified separately; earlier local review archives retain their historical provenance.
+
+Previous recorded release source: **0.22.0**. See the [November 15 scope and verification](docs/current-state-summary.md) and [changelog](CHANGELOG.md). Publication and installed host versions are verified separately; earlier local review archives retain their historical provenance.
 
 ## 0.21.2 — email layout dependency patch approved 2026-10-21
 
