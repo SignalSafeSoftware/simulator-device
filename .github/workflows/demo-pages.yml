@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
     build:
+        timeout-minutes: 30
         runs-on: ubuntu-latest
         defaults:
             run:
@@ -38,6 +39,7 @@ jobs:
                   path: docs/examples/local-apps/dist
 
     deploy:
+        timeout-minutes: 30
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         needs: build
         runs-on: ubuntu-latest
