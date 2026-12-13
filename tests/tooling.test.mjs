@@ -41,17 +41,24 @@ describe('production build and validation tools', () => {
     });
 
     it('verifies registered artifact bytes and accepts a registry-only release', async () => {
-        manifest({ name: 'fixture', dependencies: { package: '^1.0.0' } });
-        await load('check-package-artifacts');
-        vi.resetModules();
-        const contents = 'sealed package bytes';
-        manifest({ name: 'fixture', dependencies: { package: `file:${artifact}` } });
-        state.files.set(resolve(root, artifact), contents);
-        state.files.set(
-            resolve(root, 'vendor/npm/manifest.json'),
-            JSON.stringify({ [artifact]: createHash('sha256').update(contents).digest('hex') }),
-        );
-        await load('check-package-artifacts');
+        const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+        try {
+            manifest({ name: 'fixture', dependencies: { package: '^1.0.0' } });
+            await load('check-package-artifacts');
+            expect(log).toHaveBeenLastCalledWith('Verified 0 local artifacts for fixture.');
+            vi.resetModules();
+            const contents = 'sealed package bytes';
+            manifest({ name: 'fixture', dependencies: { package: `file:${artifact}` } });
+            state.files.set(resolve(root, artifact), contents);
+            state.files.set(
+                resolve(root, 'vendor/npm/manifest.json'),
+                JSON.stringify({ [artifact]: createHash('sha256').update(contents).digest('hex') }),
+            );
+            await load('check-package-artifacts');
+            expect(log).toHaveBeenLastCalledWith('Verified 1 local artifacts for fixture.');
+        } finally {
+            log.mockRestore();
+        }
     });
 
     it.each(['unmanaged', 'changed', 'stale', 'release'])(
