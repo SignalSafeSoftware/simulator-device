@@ -56,3 +56,37 @@ OIDC credentials. A successful tagged OIDC publication was verified during the
 November 2026 migration. npm publishing jobs do not read `NPM_TOKEN` or
 `NODE_AUTH_TOKEN` secrets. Keep registry-install credentials separate from
 publishing and never restore a permanent publish token as a fallback.
+
+## Complete dependency verification
+
+The existing required `SonarCloud scan` context now requires both language matrices
+and `Full dependency advisory audit` to succeed. The audit uses npm 11.21.2 at all
+severities, includes development, optional and peer scopes, and inventories every
+exact registry version in the frozen Yarn lock, including non-host platforms. The
+nested `docs/examples/local-apps/package-lock.json` also receives a complete npm
+lock audit. The owning audit tests verify fail-closed parsing and scanner failures.
+GitHub's existing dependency-review policy remains in force; a local npm result
+does not establish Sonar vulnerability, malicious-package or license-risk status.
+
+## Picomatch review evidence — 2026-12-13
+
+The active [CVE-2026-138148](https://github.com/advisories/GHSA-xf29-59h2-f9gj)
+affects exclusion globs with attacker-controlled names. The root frozen graph
+selects Picomatch 4.0.7 through development Vite 8.3.8, Vitest 5.0.3 and
+tinyglobby/fdir; the npm example uses Vite 8.3.8. The registry's latest is still
+4.0.7 and no released fix is identified. The normal installed package production
+graph contains no Picomatch. Test discovery and builds use checked-in repository
+files and static patterns; no imported scenario data becomes filesystem glob
+patterns or filesystem names. The gallery binds to `127.0.0.1`; the example's dev
+and preview commands also bind to `127.0.0.1`. Vite's file-deny rules do use
+Picomatch, so this repo's reachability review must account for the development
+servers and their trusted filesystem contents. Development scope alone is
+insufficient for disposition. No provider disposition is established by this file.
+Re-review on a maintained patch, untrusted filesystem/archive input, server exposure,
+changes to file-deny configuration, or runtime dependency changes.
+
+The separate [CVE-2026-112366](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+was withdrawn as not a security issue. Its proposed FalsePositive review is
+separate from the active advisory. Preserve historical fixed risks and the
+existing license policy; final Sonar/SCA and authorized disposition verification
+remain required for the exact revision.
