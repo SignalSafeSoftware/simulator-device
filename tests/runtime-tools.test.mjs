@@ -35,6 +35,7 @@ beforeEach(() => {
 });
 afterEach(() => {
     process.argv = originalArguments;
+    vi.unstubAllEnvs();
 });
 
 describe('isolated packed-runtime cohort preparation', () => {
@@ -106,6 +107,22 @@ describe('isolated packed-runtime cohort preparation', () => {
             [resolve(root, 'vendor/npm/owner.tgz'), resolve(target, 'owner.tgz')],
             [resolve(root, 'vendor/npm/other.tgz'), resolve(target, 'other.tgz')],
         ]);
+    });
+    it('keeps runner and operating-system temporary destinations inside their owning roots', async () => {
+        process.argv = [process.execPath, 'copy-runtime-artifacts.mjs', '../../destination'];
+        vi.stubEnv('RUNNER_TEMP', '/runner-temporary');
+        await import('../scripts/copy-runtime-artifacts.mjs');
+        expect(state.directories).toHaveBeenLastCalledWith(
+            resolve('/runner-temporary', 'destination'),
+            {
+                recursive: true,
+            },
+        );
+        vi.stubEnv('RUNNER_TEMP', undefined);
+        vi.resetModules();
+        await import('../scripts/copy-runtime-artifacts.mjs');
+        const fallback = resolve((await import('node:os')).tmpdir(), 'destination');
+        expect(state.directories).toHaveBeenLastCalledWith(fallback, { recursive: true });
     });
     it('fails closed without a system archive tool and uses the supported fallback path', async () => {
         state.systemArchives = [];

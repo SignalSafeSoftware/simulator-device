@@ -140,10 +140,12 @@ describe('gallery host composition', () => {
             }),
         );
         expect(screen.getByText('Email accepted in preview only.')).toBeInstanceOf(HTMLElement);
-        for (const label of ['Theme', 'Width', 'Text size'])
-            fireEvent.change(screen.getByLabelText(label), {
-                target: { value: label === 'Theme' ? 'dark' : label === 'Width' ? '430' : '200' },
-            });
+        for (const [label, value] of Object.entries({
+            Theme: 'dark',
+            Width: '430',
+            'Text size': '200',
+        }))
+            fireEvent.change(screen.getByLabelText(label), { target: { value } });
         fireEvent.click(screen.getByLabelText('Editable contact details'));
         expect(capture.phone?.contactDetail?.mode).toBe('editable');
         fireEvent.click(screen.getByRole('button', { name: 'Verify contact overlay' }));
