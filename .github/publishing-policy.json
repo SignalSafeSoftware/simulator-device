@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "repository": "SignalSafeSoftware/simulator-device",
+    "publishers": [
+        {
+            "registry": "npm",
+            "package": "@signalsafe/simulator-device",
+            "owner": "SignalSafeSoftware",
+            "repository": "simulator-device",
+            "workflow": "ci.yml",
+            "environment": null,
+            "permissions": ["createPackage", "createStagedPackage"]
+        }
+    ],
+    "workflowPolicy": {
+        "sourceGateJob": "publishing-policy",
+        "inventoryGateJob": "publishing-inventory",
+        "workflows": ["ci.yml"],
+        "publishers": [
+            {
+                "registry": "npm",
+                "package": "@signalsafe/simulator-device",
+                "manifest": "package.json",
+                "workflow": "ci.yml",
+                "job": "publish"
+            }
+        ],
+        "completionJobs": {
+            "ci.yml": ["checks"]
+        },
+        "nonPublishingOidcJobs": {
+            "demo-pages.yml": ["deploy"]
+        }
+    }
+}
