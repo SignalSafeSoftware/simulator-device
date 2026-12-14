@@ -146,8 +146,10 @@ const withIds = (id: string, kind: string, values: readonly SimulatorContactValu
         value: item.value,
     }));
 
-export function createDemoContactRecords(): DemoContact[] {
-    return createDemoContacts().map((contact) => {
+export function createDemoContactRecords(
+    contacts: readonly SimulatorContact[] = createDemoContacts(),
+): DemoContact[] {
+    return contacts.map((contact) => {
         const phones = withIds(contact.id, 'phone', contact.phone_numbers);
         const emails = withIds(contact.id, 'email', contact.email_addresses);
         return {

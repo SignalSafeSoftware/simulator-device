@@ -1,0 +1,14 @@
+{
+  "reports": [
+    "coverage/lcov.info",
+    "coverage/configuration.lcov",
+    "coverage/sonar-policy.xml"
+  ],
+  "nonExecutable": {
+    "src/runtime/simulatorDeviceRuntimeProps.ts": "Type-only imports, a string-literal type union and a mapped Omit type; TypeScript erases the entire module with no runtime implementation."
+  },
+  "testHarnesses": {
+    "scripts/smoke-package.mjs": "Assertion-only packed public-export and consumer test entrypoint; delegates implementation to separately covered package helpers.",
+    "docs/examples/local-apps/playwright.config.ts": "Playwright test-runner configuration, solely configuring browser integration tests and their disposable local server."
+  }
+}

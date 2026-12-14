@@ -161,7 +161,7 @@
         "prepublishOnly": "npm run check:release && npm run build",
         "prepare": "npm run build && npm run check:gallery && npm run build:gallery",
         "test": "vitest run",
-        "test:coverage": "vitest run --coverage",
+        "test:coverage": "vitest run --coverage && node --test --experimental-test-coverage --test-coverage-include=vitest.config.ts --test-coverage-include=gallery/vite.config.ts --test-coverage-include=docs/examples/local-apps/vite.config.ts --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=lcov --test-reporter-destination=coverage/configuration.lcov tests/configuration-contract.mjs",
         "preview:gallery": "vite --config gallery/vite.config.ts",
         "build:gallery": "vite build --config gallery/vite.config.ts",
         "check:gallery": "tsc -p tsconfig.gallery.json",

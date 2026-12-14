@@ -90,6 +90,29 @@ describe('production build and validation tools', () => {
         },
     );
 
+    it('rejects local release lock resolutions while allowing a registry-only lock', async () => {
+        const original = process.argv;
+        manifest({ name: 'fixture', dependencies: {} });
+        process.argv = [...original, '--release'];
+        try {
+            state.files.set(
+                resolve(root, 'yarn.lock'),
+                'package:\n  resolved "https://registry.npmjs.org/package/-/package-1.0.0.tgz"',
+            );
+            await load('check-package-artifacts');
+            vi.resetModules();
+            state.files.set(
+                resolve(root, 'yarn.lock'),
+                'package:\n  resolved "file:vendor/npm/package.tgz"',
+            );
+            await expect(load('check-package-artifacts')).rejects.toThrow(
+                'Release lockfile must resolve registry artifacts',
+            );
+        } finally {
+            process.argv = original;
+        }
+    });
+
     it('checks actual module owners and rejects forwarding, barrels and invalid imports', async () => {
         manifest({ name: '@signalsafe/simulator-core' });
         state.entries = ['valid.ts', 'owner.ts'];

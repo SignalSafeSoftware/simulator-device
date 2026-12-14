@@ -579,8 +579,14 @@ Use the exact simulator versions declared in package.json and adopt React with i
 The runtime matrix installs these registry releases through the packed device
 manifest, including their TreeSpec dependency.
 
-Run `yarn test:coverage` to check the unit suite. CI requires 100% statements,
-branches, functions, and lines across the existing source coverage scope.
+Run `yarn test:coverage` to verify every authored runtime module, package tool,
+gallery and local-app example with per-file 100% statements, branches, functions
+and lines. The command also uses Node’s native test coverage for executable
+configuration files that Vitest does not instrument. CI imports both reports,
+tests the shared Sonar verifier with complete Python branch coverage, and checks
+the tracked-file inventory against `sonar-coverage.json` and Sonar ownership.
+Missing coverage, unresolved findings or dependency risks, unreviewed hotspots,
+and unavailable provider evidence fail the completion check.
 
 ## Historical local app migration (0.17.0, release candidate)
 
