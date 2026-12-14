@@ -1,26 +1,50 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-    resolve: { dedupe: ['react', 'react-dom'] },
+    resolve: {
+        alias: [
+            {
+                find: /^@signalsafe\/simulator-device\/(.+)$/,
+                replacement: new URL('./src/$1', import.meta.url).pathname,
+            },
+        ],
+        dedupe: [
+            'react',
+            'react-dom',
+            '@signalsafe/simulator-core',
+            '@signalsafe/simulator-react',
+            '@signalsafe/simulator-theme-bootstrap',
+            'lucide-react',
+        ],
+    },
     test: {
-        server: { deps: { inline: [/@signalsafe\//] } },
+        server: { deps: { inline: [/@signalsafe\//, /lucide-react/] } },
         environment: 'jsdom',
         setupFiles: ['./tests/setup.ts'],
         include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx', 'tests/**/*.test.mjs'],
         coverage: {
             provider: 'v8',
             thresholds: {
-                'src/**': { statements: 100, branches: 100, functions: 100, lines: 100 },
+                perFile: true,
+                statements: 100,
+                branches: 100,
+                functions: 100,
+                lines: 100,
             },
             include: [
                 'src/**',
-                'scripts/audit-dependencies.mjs',
-                'scripts/clean-dist.mjs',
-                'scripts/check-module-boundaries.mjs',
-                'scripts/check-package-artifacts.mjs',
+                'scripts/*.mjs',
+                'gallery/**/*.{ts,tsx}',
+                'docs/examples/local-apps/**/*.{ts,tsx}',
             ],
-            exclude: ['src/**/*.d.ts'],
-            reporter: ['text', 'lcov'],
+            exclude: [
+                '**/*.d.ts',
+                '**/tests/**',
+                '**/playwright.config.ts',
+                'scripts/*.test.mjs',
+                'scripts/smoke-package.mjs',
+            ],
+            reporter: ['text', 'lcov', 'json'],
             reportsDirectory: 'coverage',
         },
     },

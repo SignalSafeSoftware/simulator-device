@@ -10,3 +10,6 @@ coverage/
 # Verified development candidate artifacts
 !vendor/npm/*.tgz
 !docs/examples/local-apps/vendor/npm/*.tgz
+
+# Shared Python verification tooling
+__pycache__/

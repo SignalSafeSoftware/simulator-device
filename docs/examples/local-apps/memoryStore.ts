@@ -16,7 +16,10 @@ const photoTime = ({ metadata, createdAt }: Photo): number => {
     const captured = Date.parse(metadata.capturedAt);
     return Number.isFinite(captured) ? captured : Date.parse(createdAt);
 };
-const newestFirst = (a: DeviceRecords[DeviceCollection], b: DeviceRecords[DeviceCollection]) =>
+export const newestFirst = (
+    a: DeviceRecords[DeviceCollection],
+    b: DeviceRecords[DeviceCollection],
+) =>
     'metadata' in a && 'metadata' in b
         ? photoTime(b) - photoTime(a) || a.id.localeCompare(b.id)
         : 0;
