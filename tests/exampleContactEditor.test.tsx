@@ -43,7 +43,6 @@ afterEach(() => {
     inputs.validDetails = true;
 });
 const Editor = demoScreenOverrides.phone?.add_contact;
-assert.ok(Editor);
 const props = {
     state: fixture('populated'),
     location: { app: 'phone' as const, screen: 'add_contact', primaryMenu: false },
@@ -54,6 +53,7 @@ const props = {
 
 describe('example contact editing is a host adapter', () => {
     it('requires context instead of inventing a second persistence path', () => {
+        assert.ok(Editor);
         const error = vi.spyOn(console, 'error').mockImplementation(() => {});
         try {
             expect(() => render(<Editor {...props} />)).toThrow('needs its contacts context');
@@ -62,6 +62,7 @@ describe('example contact editing is a host adapter', () => {
         }
     });
     it('creates and edits contact identities using the shared form contract', () => {
+        assert.ok(Editor);
         const save = vi.fn();
         const close = vi.fn();
         const first = render(
@@ -88,6 +89,7 @@ describe('example contact editing is a host adapter', () => {
         expect(save).toHaveBeenLastCalledWith(expect.objectContaining({ id: editing.id }));
     });
     it('preserves the open form when identity or details are absent', () => {
+        assert.ok(Editor);
         inputs.name = '';
         const save = vi.fn();
         const close = vi.fn();
