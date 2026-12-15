@@ -11,7 +11,6 @@ import {
     useState,
     type ReactNode,
     type RefCallback,
-    type MutableRefObject,
 } from 'react';
 import SimulatorWithSession, {
     type SimulatorWithSessionProps,
@@ -85,7 +84,7 @@ type ManagedSimulatorWithSessionProps =
 
 /** Writes an element to a host-supplied callback or object ref. */
 function assignElementRef(
-    ref: RefCallback<HTMLDivElement> | MutableRefObject<HTMLDivElement | null> | undefined,
+    ref: RefCallback<HTMLDivElement> | { current: HTMLDivElement | null } | undefined,
     element: HTMLDivElement | null,
 ): void {
     if (typeof ref === 'function') ref(element);
@@ -97,7 +96,7 @@ export interface SimulatorPhoneDeviceProps extends Omit<
     ManagedSimulatorWithSessionProps
 > {
     /** Ref to this device’s actual scrollable screen; internal focus handling is preserved. */
-    screenRef?: RefCallback<HTMLDivElement> | MutableRefObject<HTMLDivElement | null>;
+    screenRef?: RefCallback<HTMLDivElement> | { current: HTMLDivElement | null };
     /** Reports the selected shared contact panel without persisting preview navigation. */
     onSelectedContactChange?: (id: string | undefined) => void;
     onEmailAction?: NonNullable<SimulatorPhoneNavProps['onEmailAction']>;
