@@ -1,6 +1,6 @@
 # SignalSafe simulator demo
 
-A React 18 demo using the four simulator packages and their shared
+A React 19 demo using the four simulator packages and their shared
 default PhoneMe theme. Settings, Vault and Photos launch from the shared Home
 screen. Phone, Email, Internet, Messages and Home use the device bottom menu.
 Home includes the shared live clock by default. All screens and navigation controls come from the packages.
