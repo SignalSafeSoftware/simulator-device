@@ -558,9 +558,11 @@ The npm archive includes `gallery-dist/`, a self-contained static build that can
 
 ## Release records
 
-See [CHANGELOG.md](CHANGELOG.md) and [RELEASING.md](docs/RELEASING.md). Runtime dependencies are pinned in package.json, with React 18 peers. Release checks require published dependencies (no `file:` or `link:` pins). No sibling source checkout is required.
+See [CHANGELOG.md](CHANGELOG.md) and [RELEASING.md](docs/RELEASING.md). Runtime dependencies are pinned in package.json, with React 18/19 peers. Release checks require published dependencies (no `file:` or `link:` pins). No sibling source checkout is required.
 
-Development tooling requires Node 22.22.2+ or Node 24.15+ (jsdom 30); CI selects current Node 22/24. The published runtime retains its Node >=19.0.0 contract and React 18 peers. TypeScript 7, Vite 8 and Vitest 5 are build/test tools, not runtime dependencies.
+Development tooling requires Node 22.22.2+ or Node 24.15+; CI selects current Node 22/24. The published runtime retains its Node >=19.0.0 contract and React 18/19 peers. TypeScript 7, Vite 8 and Vitest 5 are build/test tools, not runtime dependencies.
+
+The library tooling and the separate local-app example use matching React and React DOM 19.3.1 with their React 19 type packages. Keep all four packages in one dependency update; Dependabot groups them together. The library retains React 18 support, including the existing isolated packed-runtime CI cohort. Root Yarn and example npm lockfiles remain separate, normally resolved dependency graphs.
 
 ## Node runtime compatibility
 
