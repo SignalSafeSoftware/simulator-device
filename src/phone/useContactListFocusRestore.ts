@@ -1,9 +1,9 @@
 import { SimulatorPhoneScreenId } from '@signalsafe/simulator-core/devicePayload';
 import { SimulatorApp } from '@signalsafe/simulator-core/simulatorApp';
-import { useLayoutEffect, useRef, type MutableRefObject } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 export interface ContactListFocusRestoreOptions {
-    screenRef: MutableRefObject<HTMLDivElement | null>;
+    screenRef: { current: HTMLDivElement | null };
     showHostContactDetail: boolean;
     selectedContactId: string | undefined;
     activeApp: SimulatorApp;

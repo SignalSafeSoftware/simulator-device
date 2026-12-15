@@ -564,6 +564,8 @@ Development tooling requires Node 22.22.2+ or Node 24.15+; CI selects current No
 
 The library tooling and the separate local-app example use matching React and React DOM 19.3.1 with their React 19 type packages. Keep all four packages in one dependency update; Dependabot groups them together. The library retains React 18 support, including the existing isolated packed-runtime CI cohort. Root Yarn and example npm lockfiles remain separate, normally resolved dependency graphs.
 
+Screen references accept a callback or a writable `{ current: HTMLDivElement | null }` object. The package assigns its actual scrollable screen on mount and clears the reference on unmount. This object contract is portable across the supported React 18 and 19 type packages.
+
 ## Node runtime compatibility
 
 The runtime requirement is Node >=19.0.0. Build, unit-test and coverage tools use
