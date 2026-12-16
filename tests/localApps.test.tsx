@@ -1,3 +1,4 @@
+import { MockPageLinks } from '@signalsafe/simulator-react/contract/MockPageLinks';
 import { useState } from 'react';
 import { fireEvent, render } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
@@ -187,4 +188,36 @@ it.each([
     const view = render(<SimulatorDeviceApps {...props} />);
     expect(view.getAllByText(title).length).toBeGreaterThan(0);
     expect(view.container.querySelector('.prototype-mail-folders')).toBeNull();
+});
+
+it('routes included mailbox body links through device navigation and leaves unknown URLs inert', () => {
+    const state = buildState({ activeApp: 'email', showPrimaryMenu: false });
+    state.payload.browser = {
+        defaultPageId: 'included',
+        pages: [
+            {
+                id: 'included',
+                title: 'Included',
+                url: 'https://mock.test/included',
+                layout: 'html',
+                content: '<h1>Included</h1>',
+            },
+        ],
+    };
+    const props = setup(store(), state);
+    const view = render(
+        <SimulatorDeviceApps
+            {...props}
+            renderMailbox={() => (
+                <MockPageLinks text='Open https://mock.test/included or unavailable https://other.test/missing' />
+            )}
+        />,
+    );
+    fireEvent.click(view.getByRole('button', { name: 'https://mock.test/included' }));
+    expect(props.dispatch).toHaveBeenCalledWith({
+        type: 'SIMULATOR_ACTION',
+        action: { type: 'click_link', href: 'https://mock.test/included', pageId: 'included' },
+    });
+    expect(view.queryByRole('button', { name: 'https://other.test/missing' })).toBeNull();
+    expect(view.queryByRole('link')).toBeNull();
 });

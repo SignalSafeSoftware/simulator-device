@@ -63,7 +63,7 @@ test('standalone packages preserve drafts across calls and support local apps', 
     await expect(page.getByRole('button', { name: /Standalone photo/ })).toBeVisible();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await channels.getByRole('button', { name: 'Internet', exact: true }).click();
-    const address = page.getByRole('searchbox', { name: 'Search or enter address' });
+    const address = page.getByRole('textbox', { name: 'Search or enter address' });
     await address.fill('standalone search');
     await address.press('Enter');
     await expect(
@@ -71,12 +71,28 @@ test('standalone packages preserve drafts across calls and support local apps', 
     ).toBeVisible();
     await page.getByRole('button', { name: 'Back page', exact: true }).click();
     await expect(
-        page.frameLocator('iframe').getByRole('heading', { name: 'Demo welcome page' }),
+        page.getByText(
+            'This is a simulated website. Use the browser controls to explore this fictional page.',
+            { exact: true },
+        ),
     ).toBeVisible();
+    await expect(address).toHaveValue('https://welcome.example.test');
     await page.getByRole('button', { name: 'Forward page', exact: true }).click();
     await expect(
         page.frameLocator('iframe').getByText('You searched for: standalone search'),
     ).toBeVisible();
+    await page
+        .locator('form')
+        .filter({ has: address })
+        .getByRole('button', { name: 'Home', exact: true })
+        .click();
+    await expect(
+        page.getByText(
+            'This is a simulated website. Use the browser controls to explore this fictional page.',
+            { exact: true },
+        ),
+    ).toBeVisible();
+    await expect(address).toHaveValue('https://welcome.example.test');
     await channels.getByRole('button', { name: 'Home', exact: true }).click();
     await page.getByRole('button', { name: 'Vault', exact: true }).click();
     await page.getByRole('button', { name: /Unfiled/ }).click();

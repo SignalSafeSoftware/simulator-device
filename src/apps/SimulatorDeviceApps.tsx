@@ -1,3 +1,4 @@
+import { MockPageLinkContext } from '@signalsafe/simulator-react/contract/MockPageLinks';
 import { StoreLoading, StoreNotice } from './SimulatorStoreStatus.js';
 import type { PhotoNavigation } from '@signalsafe/simulator-react/apps/photos/Photos';
 import type { VaultNavigation } from '@signalsafe/simulator-react/apps/vault/Vault';
@@ -276,8 +277,16 @@ function DeviceAppsContent({
 
 export function SimulatorDeviceApps(props: Readonly<DeviceAppsContentProps>) {
     return (
-        <SimulatorDeviceAppsProvider>
-            <DeviceAppsContent {...props} />
-        </SimulatorDeviceAppsProvider>
+        <MockPageLinkContext.Provider
+            value={{
+                pages: props.state.payload.browser?.pages ?? [],
+                onAction: (action) =>
+                    props.dispatch({ type: SimulatorDispatchActionType.SimulatorAction, action }),
+            }}
+        >
+            <SimulatorDeviceAppsProvider>
+                <DeviceAppsContent {...props} />
+            </SimulatorDeviceAppsProvider>
+        </MockPageLinkContext.Provider>
     );
 }

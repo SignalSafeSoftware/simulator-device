@@ -11,10 +11,6 @@ import { useSimulatorStartingNavigation } from '../src/apps/useSimulatorStarting
 import { useSimulatorPhoneDeviceContactHost } from '../src/phone/useSimulatorPhoneDeviceContactHost';
 import { SimulatorDeviceMailbox } from '../src/apps/SimulatorDeviceMailbox';
 import { SimulatorDeviceApps } from '../src/apps/SimulatorDeviceApps';
-import {
-    BROWSER_ACTION_TYPE,
-    BROWSER_ACTION_VERSION,
-} from '@signalsafe/simulator-core/apps/browserProtocol';
 import { buildState } from './support/sessionFixtures';
 const instant = '2026-11-11T12:00:00Z';
 const secret = secretSchema.parse({
@@ -192,29 +188,10 @@ it('preserves authored browser navigation and action forwarding through device c
             Host
         </SimulatorDeviceApps>,
     );
-    const frame = view.getByTitle('First');
-    if (!(frame instanceof HTMLIFrameElement)) throw new Error('Missing sandbox');
-    const session = /"session":"([^"]+)"/.exec(frame.getAttribute('srcdoc') ?? '')?.[1];
-    act(() =>
-        window.dispatchEvent(
-            new MessageEvent('message', {
-                origin: 'null',
-                source: frame.contentWindow,
-                data: {
-                    type: BROWSER_ACTION_TYPE,
-                    version: BROWSER_ACTION_VERSION,
-                    pageId: 'one',
-                    session,
-                    action: 'scenario-button:0',
-                    event: 'click',
-                    values: {},
-                },
-            }),
-        ),
-    );
+    fireEvent.click(view.getByRole('button', { name: 'Second' }));
     expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'SIMULATOR_ACTION' }));
     expect(dispatch).toHaveBeenCalledWith({ type: 'NAV_LOCAL', app: 'internet', screen: 'two' });
-    const address = view.getByRole('searchbox', { name: 'Search or enter address' });
+    const address = view.getByRole('textbox', { name: 'Search or enter address' });
     fireEvent.change(address, { target: { value: 'https://example.test/one' } });
     const form = address.closest('form');
     if (!form) throw new Error('Missing address form');
