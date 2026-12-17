@@ -1,4 +1,8 @@
-import { useState } from 'react';
+import {
+    MockPageLinkContext,
+    MockPageLinks,
+} from '@signalsafe/simulator-react/contract/MockPageLinks';
+import { memo, useContext, useState } from 'react';
 import { fireEvent, render } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { emptySimulatorStore } from '@signalsafe/simulator-core/apps/contracts';
@@ -187,4 +191,98 @@ it.each([
     const view = render(<SimulatorDeviceApps {...props} />);
     expect(view.getAllByText(title).length).toBeGreaterThan(0);
     expect(view.container.querySelector('.prototype-mail-folders')).toBeNull();
+});
+
+it('routes included mailbox body links through device navigation and leaves unknown URLs inert', () => {
+    const state = buildState({ activeApp: 'email', showPrimaryMenu: false });
+    state.payload.browser = {
+        defaultPageId: 'included',
+        pages: [
+            {
+                id: 'included',
+                title: 'Included',
+                url: 'https://mock.test/included',
+                layout: 'html',
+                content: '<h1>Included</h1>',
+            },
+        ],
+    };
+    const props = setup(store(), state);
+    const view = render(
+        <SimulatorDeviceApps
+            {...props}
+            renderMailbox={() => (
+                <MockPageLinks text='Open https://mock.test/included or unavailable https://other.test/missing' />
+            )}
+        />,
+    );
+    fireEvent.click(view.getByRole('button', { name: 'https://mock.test/included' }));
+    expect(props.dispatch).toHaveBeenCalledWith({
+        type: 'SIMULATOR_ACTION',
+        action: { type: 'click_link', href: 'https://mock.test/included', pageId: 'included' },
+    });
+    expect(view.queryByRole('button', { name: 'https://other.test/missing' })).toBeNull();
+    expect(view.queryByRole('link')).toBeNull();
+});
+
+it('keeps mailbox link consumers stable across unrelated updates and refreshes their Page and dispatch owners', () => {
+    const state = buildState({ activeApp: 'email', showPrimaryMenu: false });
+    const first = {
+        id: 'first',
+        title: 'First',
+        url: 'https://mock.test/first',
+        layout: 'content' as const,
+    };
+    const second = {
+        id: 'second',
+        title: 'Second',
+        url: 'https://mock.test/second',
+        layout: 'content' as const,
+    };
+    state.payload.browser = { pages: [first], defaultPageId: first.id };
+    const props = setup(store(), state),
+        observed = vi.fn();
+    const Mailbox = memo(function Mailbox() {
+        const links = useContext(MockPageLinkContext);
+        observed(links);
+        return <MockPageLinks text='https://mock.test/first https://mock.test/second' />;
+    });
+    const renderMailbox = () => <Mailbox />;
+    const view = render(<SimulatorDeviceApps {...props} renderMailbox={renderMailbox} />);
+    expect(observed).toHaveBeenCalledOnce();
+    view.rerender(
+        <SimulatorDeviceApps
+            {...props}
+            state={{ ...state, payload: { ...state.payload } }}
+            renderMailbox={renderMailbox}
+        />,
+    );
+    expect(observed).toHaveBeenCalledOnce();
+    fireEvent.click(view.getByRole('button', { name: first.url }));
+    expect(props.dispatch).toHaveBeenCalledOnce();
+    const updatedState = {
+        ...state,
+        payload: { ...state.payload, browser: { pages: [second], defaultPageId: second.id } },
+    };
+    view.rerender(
+        <SimulatorDeviceApps {...props} state={updatedState} renderMailbox={renderMailbox} />,
+    );
+    expect(view.queryByRole('button', { name: first.url })).toBeNull();
+    fireEvent.click(view.getByRole('button', { name: second.url }));
+    expect(props.dispatch).toHaveBeenCalledTimes(2);
+    const dispatch = vi.fn();
+    view.rerender(
+        <SimulatorDeviceApps
+            {...props}
+            state={updatedState}
+            dispatch={dispatch}
+            renderMailbox={renderMailbox}
+        />,
+    );
+    fireEvent.click(view.getByRole('button', { name: second.url }));
+    expect(dispatch).toHaveBeenCalledWith({
+        type: 'SIMULATOR_ACTION',
+        action: { type: 'click_link', href: second.url, pageId: second.id },
+    });
+    expect(props.dispatch).toHaveBeenCalledTimes(2);
 });

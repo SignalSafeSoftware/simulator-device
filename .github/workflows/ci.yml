@@ -188,9 +188,10 @@ jobs:
                   SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
 
             - name: Enforce complete Sonar inventories and raw coverage
+              if: ${{ !cancelled() }}
               env:
                   SONAR_PULL_REQUEST: ${{ github.event.pull_request.number }}
-                  SONAR_BRANCH: ${{ github.ref_name }}
+                  SONAR_BRANCH: ${{ github.ref_type == 'tag' && github.event.repository.default_branch || github.ref_name }}
                   SONAR_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
               run: |
                   if [ -n "$SONAR_PULL_REQUEST" ]; then

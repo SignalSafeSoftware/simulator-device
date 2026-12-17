@@ -7,7 +7,7 @@
 [![npm downloads per month](https://img.shields.io/npm/dm/@signalsafe/simulator-device?label=downloads%2Fmonth)](https://www.npmjs.com/package/@signalsafe/simulator-device)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/SignalSafeSoftware/simulator-device/blob/main/LICENSE)
 
-Unpublished 0.22.2 peer candidate: Qualify React 18.3.1 and 19.3.1 with normal strict dependency resolution, owner types/builds and complete unchanged coverage gates. Shared runtime screens and theme output remain unchanged. Composition consumes the qualified simulator-react 0.22.2 candidate. Local review uses explicit sealed upstream archives; no publication, host repin or deployment is implied. Release-order lock generation follows upstream publication.
+Prepared 0.22.3: Shared browser navigation for device apps and authored scenarios, consuming the published simulator-react 0.22.4 cohort. React 18.3.1 and 19.3.1 remain supported. See the current summary for qualification and publication evidence.
 
 [Repository](https://github.com/SignalSafeSoftware/simulator-device) · [Live shared device example](https://signalsafesoftware.github.io/simulator-device/) · [Package links and examples](docs/links.md)
 
@@ -623,3 +623,10 @@ The appearance form defaults to localized shared presets and Reset restores Nigh
 ### Controlled Home child navigation
 
 `SimulatorDeviceApps` accepts optional `homePage` (`vault`, `photos`, or `null`) and `onHomePageChange`. Omit `homePage` to retain internal navigation. Authoring hosts can select a Home child page and follow tile/Back navigation without mounting duplicate app screens. Settings continues to use the typed Home settings route.
+
+## Mocked Page navigation
+
+`SimulatorDeviceApps` supplies the shared mocked-Page link context around device
+apps, using its existing payload and action dispatcher. Included email/message
+URLs therefore open Internet just as scenario links do. Hosts retain Page loading
+and persistence; they do not need a second mail or message link renderer.

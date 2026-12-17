@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.3 — Prepared 2026-12-16
+
+- Restore normal registry dependency locks with simulator-react 0.22.4; retain the TreeSpec 0.4.7 security override. The failed unpublished React 0.22.3 attempt is not a dependency.
+
+- Supply the shared mocked-Page link context to device apps so matching email and message URLs open their included Internet Pages.
+- Reuse the scenario navigation/action contract without copying message/mail screens or changing host persistence.
+- Preserve the current native React ref declarations and contact focus behavior while adopting the updated simulator-react release.
+
+
 ## 0.22.2 — unpublished peer candidate (2026-11-29)
 
 Qualify React 18.3.1 and 19.3.1 with normal strict dependency resolution, owner types/builds and complete unchanged coverage gates. Shared runtime screens and theme output remain unchanged. Composition consumes the qualified simulator-react 0.22.2 candidate.

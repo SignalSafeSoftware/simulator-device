@@ -1,3 +1,4 @@
+import { MockPageLinkContext } from '@signalsafe/simulator-react/contract/MockPageLinks';
 import { StoreLoading, StoreNotice } from './SimulatorStoreStatus.js';
 import type { PhotoNavigation } from '@signalsafe/simulator-react/apps/photos/Photos';
 import type { VaultNavigation } from '@signalsafe/simulator-react/apps/vault/Vault';
@@ -17,7 +18,7 @@ import {
     type SimulatorDispatchAction,
 } from '@signalsafe/simulator-react/state/simulatorDispatchActions';
 import { SimulatorApp } from '@signalsafe/simulator-core/simulatorApp';
-import { type ReactNode } from 'react';
+import { useMemo, type ContextType, type ReactNode } from 'react';
 import DeviceHome from '@signalsafe/simulator-react/apps/home/DeviceHome';
 import type { HomeClockOptions } from '@signalsafe/simulator-react/apps/home/HomeClock';
 import SimulatorPhoneShell from '../phone/SimulatorPhoneShell.js';
@@ -275,9 +276,21 @@ function DeviceAppsContent({
 }
 
 export function SimulatorDeviceApps(props: Readonly<DeviceAppsContentProps>) {
+    const pages = props.state.payload.browser?.pages;
+    const dispatch = props.dispatch;
+    const links = useMemo<ContextType<typeof MockPageLinkContext>>(
+        () => ({
+            pages: pages ?? [],
+            onAction: (action) =>
+                dispatch({ type: SimulatorDispatchActionType.SimulatorAction, action }),
+        }),
+        [pages, dispatch],
+    );
     return (
-        <SimulatorDeviceAppsProvider>
-            <DeviceAppsContent {...props} />
-        </SimulatorDeviceAppsProvider>
+        <MockPageLinkContext.Provider value={links}>
+            <SimulatorDeviceAppsProvider>
+                <DeviceAppsContent {...props} />
+            </SimulatorDeviceAppsProvider>
+        </MockPageLinkContext.Provider>
     );
 }

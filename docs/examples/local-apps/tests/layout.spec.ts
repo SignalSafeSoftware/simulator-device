@@ -22,7 +22,10 @@ function homeTilesFit(tiles: Element[]) {
 async function returnToHome(page: Page, name: string) {
     if (name === 'Home') return;
     if (name === 'Internet') {
-        await page.getByRole('button', { name: 'Home', exact: true }).click();
+        await page
+            .getByRole('navigation', { name: 'Simulator channels' })
+            .getByRole('button', { name: 'Home', exact: true })
+            .click();
         return;
     }
     await page.getByRole('button', { name: 'Back', exact: true }).click();

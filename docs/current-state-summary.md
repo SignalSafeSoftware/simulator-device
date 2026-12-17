@@ -1,3 +1,32 @@
+# Current package state: 0.22.3
+
+The manifest declares the prepared `0.22.3` release. Registry publication,
+installed host adoption and GitHub Pages deployment are separate verification
+steps; no completed publication is claimed by this source update.
+
+The runtime uses the published `@signalsafe/simulator-react` 0.22.4 registry
+release. Its browser history and mocked Page navigation remain in the shared
+runtime owner. Registry locks replace the temporary review artifacts; TreeSpec
+0.4.7 remains explicitly resolved for security.
+
+- Supply the shared mocked-Page link context to device apps so matching email and message URLs open their included Internet Pages.
+- Reuse the scenario navigation/action contract without copying message/mail screens or changing host persistence.
+- Preserve the current native React ref declarations and contact focus behavior while adopting the updated simulator-react release.
+
+
+The complete editor and simulator behavior is owned in these packages. Hosts keep
+transport, authentication, content retention and persistence. Existing active tests
+and retained content are not rewritten by these presentation changes.
+
+See the package README for integration and the owning test/build commands in
+`package.json`. The coordinated release report records the exact local checks,
+packed artifact identities and any remaining publishing or coverage gaps.
+
+## Earlier state and release evidence
+
+The following dated source records are historical; current versions come from the
+manifest and current availability comes from the registry/release workflows.
+
 # Current npm release: @signalsafe/simulator-device 0.22.1
 
 The trusted-publishing migration prepares patch `0.22.1` under immutable
