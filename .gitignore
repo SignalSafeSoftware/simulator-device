@@ -13,3 +13,5 @@ coverage/
 
 # Shared Python verification tooling
 __pycache__/
+
+.yarn/install-state.gz
