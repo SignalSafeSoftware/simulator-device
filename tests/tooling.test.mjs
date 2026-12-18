@@ -97,13 +97,13 @@ describe('production build and validation tools', () => {
         try {
             state.files.set(
                 resolve(root, 'yarn.lock'),
-                'package:\n  resolved "https://registry.npmjs.org/package/-/package-1.0.0.tgz"',
+                'package:\n  resolution: "fixture@npm:package/-/package-1.0.0.tgz"',
             );
             await load('check-package-artifacts');
             vi.resetModules();
             state.files.set(
                 resolve(root, 'yarn.lock'),
-                'package:\n  resolved "file:vendor/npm/package.tgz"',
+                'package:\n  resolution: "fixture@file:vendor/npm/package.tgz"',
             );
             await expect(load('check-package-artifacts')).rejects.toThrow(
                 'Release lockfile must resolve registry artifacts',

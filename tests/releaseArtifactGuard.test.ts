@@ -27,9 +27,9 @@ function checkReleaseLock(lock: string) {
 }
 
 it.each([
-    '  resolved "file:vendor/package.tgz"',
-    '\tresolved "link:../package"',
-    ' \t resolved "file:../package"\r\n',
+    '  resolution: "fixture@file:vendor/package.tgz"',
+    '\tresolution: "fixture@link:../package"',
+    ' \t resolution: "fixture@file:../package"\r\n',
 ])('rejects a local artifact resolution with supported Yarn indentation: %j', (line) => {
     const result = checkReleaseLock(line);
     expect(result.error).toBeUndefined();
@@ -39,7 +39,7 @@ it.each([
 
 it('accepts registry resolutions after a large whitespace-only prefix without backtracking', () => {
     const result = checkReleaseLock(
-        '\n '.repeat(50000) + '\n  resolved "https://registry.npmjs.org/example.tgz"\n',
+        '\n '.repeat(50000) + '\n  resolution: "fixture@npm:example.tgz"\n',
     );
     expect(result.error).toBeUndefined();
     expect(result.status).toBe(0);
