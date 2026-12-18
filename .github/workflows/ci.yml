@@ -58,22 +58,22 @@ jobs:
               run: npm --prefix docs/examples/local-apps ci --engine-strict --ignore-scripts
 
             - name: Lint
-              run: yarn lint
+              run: npm run lint
 
             - name: Formatting
-              run: yarn format:check
+              run: npm run format:check
 
             - name: Import cycles
-              run: yarn check:cycles
+              run: npm run check:cycles
 
             - name: Duplicated code
-              run: yarn check:duplication
+              run: npm run check:duplication
 
             - name: Typecheck
-              run: yarn typecheck
+              run: npm run typecheck
 
             - name: Build and validate gallery
-              run: yarn build && yarn check:gallery && yarn build:gallery
+              run: npm run build && npm run check:gallery && yarn build:gallery
 
     tests:
         timeout-minutes: 30
@@ -100,7 +100,7 @@ jobs:
               run: npm --prefix docs/examples/local-apps ci --engine-strict --ignore-scripts
 
             - name: Test with coverage
-              run: yarn test:coverage
+              run: npm run test:coverage
 
             - name: Record the Node 24 coverage revision and digest
               if: matrix.node-version == '24'
@@ -193,7 +193,7 @@ jobs:
                      [[ "$(cat coverage/revision.txt)" != "$GITHUB_SHA" ]] ||
                      ! sha256sum coverage/lcov.info coverage/configuration.lcov | cmp - coverage/lcov.sha256; then
                       echo "Coverage unavailable or invalid. Regenerating on Node 24."
-                      yarn test:coverage
+                      npm run test:coverage
                   fi
                   test -s coverage/configuration.lcov
                   test -s coverage/lcov.info
@@ -271,10 +271,10 @@ jobs:
               run: npm --prefix docs/examples/local-apps ci --engine-strict --ignore-scripts
 
             - name: Build gallery for packed artifact
-              run: yarn check:gallery && yarn build:gallery
+              run: npm run check:gallery && yarn build:gallery
 
             - name: Smoke-test packed artifact
-              run: yarn smoke:package
+              run: npm run smoke:package
 
     runtime-compatibility:
         timeout-minutes: 30
@@ -296,8 +296,10 @@ jobs:
                   corepack enable
                   mkdir -p "$RUNNER_TEMP/runtime-artifacts"
                   for directory in package; do
-                    (cd "$directory" && yarn install --frozen-lockfile --ignore-scripts && yarn build && npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/runtime-artifacts")
+                    (cd "$directory" && yarn install --frozen-lockfile --ignore-scripts && npm run build && npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/runtime-artifacts")
                   done
+                  # The consumer uses npm. Remove Node 24's Yarn shim before switching runtimes.
+                  corepack disable yarn
             - uses: actions/setup-node@v7
               with:
                   node-version: ${{ matrix.node-version }}
@@ -369,10 +371,10 @@ jobs:
               run: npm --prefix docs/examples/local-apps ci --engine-strict --ignore-scripts
 
             - name: Build gallery for publication
-              run: yarn check:gallery && yarn build:gallery
+              run: npm run check:gallery && yarn build:gallery
 
             - name: Verify artifact before publish
-              run: yarn check:release && yarn smoke:package
+              run: npm run check:release && npm run smoke:package
 
             - name: Verify release tag matches package version
               run: |
