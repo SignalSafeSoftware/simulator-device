@@ -180,7 +180,7 @@
         "@signalsafe/simulator-core": "0.7.4",
         "@signalsafe/simulator-react": "0.22.4",
         "@signalsafe/simulator-theme-bootstrap": "0.13.7",
-        "lucide-react": "1.93.0"
+        "lucide-react": "1.94.0"
     },
     "peerDependencies": {
         "react": "^18.0.0 || ^19.3.1",
